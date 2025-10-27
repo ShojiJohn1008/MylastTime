@@ -1,0 +1,134 @@
+/* styles.css */
+:root{
+  --bg: #0f172a;
+  --card: #ffffff;
+  --ink: #111827;
+  --muted:#6b7280;
+  --accent:#6366f1;
+  --radius: 16px;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: radial-gradient(1200px 600px at 20% -10%, #4f46e5 0%, transparent 60%),
+              radial-gradient(1000px 600px at 120% 20%, #06b6d4 0%, transparent 55%),
+              var(--bg);
+}
+
+.container{
+  max-width: 960px;
+  margin: 24px auto 64px;
+  padding: 0 16px;
+}
+
+.page-head{
+  color: #e5e7eb;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.page-head h1{
+  margin: 8px 0 4px;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+
+.page-head .sub{
+  margin: 0;
+  color:#cbd5e1;
+}
+
+.card{
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 16px 0;
+  box-shadow: 0 10px 30px rgba(2,6,23,.25);
+}
+
+.card h2{
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.grid{
+  display: grid;
+  gap: 14px;
+}
+
+.field{
+  display: block;
+}
+
+.field .label{
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.field .suffix{
+  display:block;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.small{ font-size: .9rem; }
+
+input[type="text"],
+input[type="number"],
+textarea,
+select{
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  outline: none;
+  background: #fafafa;
+  font-size: 1rem;
+  transition: border .15s ease, box-shadow .15s ease;
+}
+
+input:focus, textarea:focus, select:focus{
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(99,102,241,.15);
+  background: #fff;
+}
+
+.row{
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 2fr;
+}
+
+.chip{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 10px;
+  background: #f3f4f6;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: .95rem;
+  user-select: none;
+}
+
+.hidden{ display:none; }
+
+.preview-text{
+  line-height: 1.9;
+  white-space: pre-wrap;
+}
+
+.foot{
+  text-align:center;
+  color:#cbd5e1;
+  margin-top: 12px;
+}
+
+@media (max-width: 720px){
+  .row{ grid-template-columns: 1fr; }
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>最期の物語エディタ</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="page-head">
+      <h1>最期の物語エディタ</h1>
+      <p class="sub">空欄をゆっくり埋めていく。書けた分だけが正解。</p>
+    </header>
+
+    <!-- 属性ブロック -->
+    <section class="card">
+      <h2>属性ブロック（史実）</h2>
+
+      <div class="grid">
+        <label class="field">
+          <span class="label">私は</span>
+          <input type="number" id="age" placeholder="例: 85" min="0" />
+          <span class="suffix">歳の時、</span>
+        </label>
+
+        <label class="field">
+          <span class="label">時刻</span>
+          <select id="period">
+            <option value="">選択</option>
+            <option value="午前">午前</option>
+            <option value="午後">午後</option>
+          </select>
+          <input type="text" id="time" placeholder="例: 10時30分" inputmode="numeric"/>
+          <input type="text" id="place" placeholder="例: 自宅のベッドで" />
+          <span class="suffix small">で、亡くなった。</span>
+        </label>
+
+        <label class="field">
+          <span class="label">死の原因は</span>
+          <div class="row">
+            <select id="cause">
+              <option value="">選択</option>
+              <option value="病死">病死</option>
+              <option value="老衰">老衰</option>
+              <option value="事故">事故</option>
+              <option value="災害">災害</option>
+              <option value="自死">自死</option>
+              <option value="不明">不明</option>
+              <option value="その他">その他</option>
+            </select>
+            <input type="text" id="causeNote" placeholder="（自由記述）例: 心不全" />
+          </div>
+          <span class="suffix small">だった。</span>
+        </label>
+
+        <div id="lst-block" class="field hidden">
+          <span class="label">延命治療については（病死を選択した人のみ）</span>
+          <div class="row">
+            <label class="chip"><input type="radio" name="lst" value="希望した">希望した</label>
+            <label class="chip"><input type="radio" name="lst" value="希望しなかった">希望しなかった</label>
+            <label class="chip"><input type="radio" name="lst" value="判断を委ねた">判断を委ねた</label>
+          </div>
+          <input type="text" id="lstNote" placeholder="理由・価値観のメモ（例: 苦痛の少なさを優先）" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 時間ブロック -->
+    <section class="card">
+      <h2>時間ブロック（最後の数ヶ月）</h2>
+      <textarea id="months" rows="4" placeholder="趣味でも仕事でも、どんな風に過ごしたか&#10;例: 家族と過ごし、好きな音楽を聴きながら穏やかに過ごした"></textarea>
+    </section>
+
+    <!-- 瞬間ブロック -->
+    <section class="card">
+      <h2>瞬間ブロック（息を引き取る瞬間）</h2>
+      <textarea id="moment" rows="4" placeholder="誰といて、季節・気候、景色、最後に食べたもの、などなんでも"></textarea>
+    </section>
+
+    <!-- 言葉ブロック -->
+    <section class="card">
+      <h2>言葉ブロック（最後のことば）</h2>
+      <input type="text" id="lastWords" placeholder="例: ありがとう" />
+    </section>
+
+    <!-- プレビュー -->
+    <section class="card preview">
+      <h2>プレビュー</h2>
+      <p id="previewText" class="preview-text">
+        私は＿＿歳の時、 午前・午後＿＿時、＿＿（場所）で、亡くなった。<br/>
+        死の原因は＿＿＿＿＿＿＿＿＿＿＿だった。<br/>
+        延命治療については＿＿＿＿＿＿＿＿＿＿（病死を選択した人のみ）<br/>
+        最後の数ヶ月は＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿<br/>
+        息を引き取る瞬間は＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿<br/>
+        最後のことばは 『　　　　　　　　　　　　　　　　　　　　　　　　　　』
+      </p>
+    </section>
+
+    <footer class="foot">
+      <small>© 最期の物語エディタ</small>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
